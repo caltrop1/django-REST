@@ -35,3 +35,13 @@ class Student(models.Model):
     )
     city = models.CharField(max_length=100, blank=True)
     state = models.CharField(max_length=50, blank=True)
+class Teacher(models.Model):
+    name = models.CharField(max_length=50)
+    email = models.EmailField(unique=True)
+    employee_id = models.CharField(max_length=12, unique=True)
+    department = models.CharField(max_length=100)
+    title = models.CharField(max_length=100, blank=True)
+    phone = models.CharField(max_length=20, blank=True)
+    office = models.CharField(max_length=100, blank=True)
+    years_experience = models.PositiveIntegerField(default=0)
+    
