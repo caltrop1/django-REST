@@ -1,16 +1,15 @@
-from .models import Student, Teacher
 from rest_framework import serializers
-
+from django.core.validators import MaxValueValidator, MinValueValidator
 #build our serializer
 
-class StudentSerializer (serializers.ModelSerializer):
-    #Get the model that we want to get serialized
-    class Meta:
-        model = Student
-        fields = '__all__'
+class StudentSerializer (serializers.Serializer):
+    id = serializers.IntegerField()
+    name = serializers.CharField(max_length=50)
+    gpa = serializers.FloatField(validators=[MinValueValidator(0.0), MaxValueValidator(4.0)])
 
 
-class TeacherSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Teacher
-        fields = '__all__'
+class TeacherSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    name = serializers.CharField(max_length=50)
+    email = serializers.EmailField()
+    employee_id = serializers.CharField(max_length=12)
